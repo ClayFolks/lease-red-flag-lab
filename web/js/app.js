@@ -8,6 +8,25 @@ import {
   CATEGORIES,
 } from "./scanner.js";
 
+/* ---------- Free vs Pro ----------
+ * Free: scan 1 sample lease (the mostly balanced baseline) or a short pasted excerpt (up to 80 words),
+ * the Lease Risk Score and highlighted flags, and the first 11 of 44 encyclopedia clauses (25%).
+ * Pro (license key): full paste-and-scan of any lease, the other 4 samples, the counter-email builder,
+ * the other 33 clauses, the move-in checklist, the hidden monthly cost adder, and saved scans.
+ */
+const FREE_SAMPLE_ID = "tenant-friendly-baseline";
+const FREE_EXCERPT_WORDS = 80;
+const FREE_CLAUSE_COUNT = 11;
+const gate = window.ClayFolksGate;
+let pro = null;
+function isPro() { return !!(pro && pro.isUnlocked()); }
+function unlock(feature) { if (pro) pro.requirePro(feature); }
+function wordCount(text) { const t = String(text || "").trim(); return t ? t.split(/\s+/).length : 0; }
+function clauseLocked(id) {
+  if (isPro()) return false;
+  return state.clauses.findIndex((c) => c.id === id) >= FREE_CLAUSE_COUNT;
+}
+
 const KEYS = {
   saved: "lease-red-flag-lab-saved-v1",
   checklist: "lease-red-flag-lab-checklist-v1",
@@ -131,6 +150,10 @@ function updateEngineBadge() {
 
 /* ---------- Tabs ---------- */
 function setTab(tab) {
+  if (!isPro() && (tab === "checklist" || tab === "saved")) {
+    unlock(tab === "checklist" ? "The move-in checklist and hidden cost adder" : "Saved scans");
+    return;
+  }
   state.tab = tab;
   document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + tab));
@@ -140,8 +163,21 @@ function setTab(tab) {
 /* ---------- Scanner ---------- */
 function renderSamples() {
   $("sample-row").innerHTML = state.samples
-    .map((s) => '<button type="button" class="sample-chip' + (state.currentSample === s.id ? " active" : "") + '" data-sample="' + esc(s.id) + '" title="' + esc(s.blurb) + '">' + esc(s.title) + "</button>")
+    .map((s) => {
+      const locked = !isPro() && s.id !== FREE_SAMPLE_ID;
+      return '<button type="button" class="sample-chip' + (state.currentSample === s.id ? " active" : "") + (locked ? " cf-locked-item" : "") + '" data-sample="' + esc(s.id) + '"' +
+        (locked ? ' data-cf-locked="1" data-cf-feature="More sample leases"' : "") + ' title="' + esc(s.blurb) + '">' + esc(s.title) + (locked ? " " + gate.pill : "") + "</button>";
+    })
     .join("");
+  if (!isPro() && gate && !$("sample-row").parentNode.querySelector(":scope > .cf-excerpt-note")) {
+    const note = document.createElement("p");
+    note.className = "cf-excerpt-note cf-lock-note";
+    note.innerHTML = "Free: scan the balanced baseline sample or a short pasted excerpt (up to " + FREE_EXCERPT_WORDS + " words). " +
+      '<span data-cf-locked="1" data-cf-feature="Full lease scanning" role="button" tabindex="0" style="cursor:pointer">Full leases ' + gate.pill + "</span>";
+    $("sample-row").insertAdjacentElement("afterend", note);
+  }
+  const note = $("sample-row").parentNode.querySelector(":scope > .cf-excerpt-note");
+  if (note) note.hidden = isPro();
 }
 
 function updateWordCount() {
@@ -208,6 +244,7 @@ function renderResults(result) {
   renderScore(result);
   $("results").hidden = false;
   $("email-card").hidden = false;
+  applyEmailGate();
   renderHighlighted(result);
   $("flag-count-pill").textContent = String(result.flagCount);
   $("flag-list").innerHTML = result.flags.length
@@ -221,6 +258,19 @@ async function runScan() {
   if (!text.trim()) {
     showToast("Paste lease text or pick a sample first");
     return;
+  }
+  if (!isPro()) {
+    const sample = state.samples.find((s) => s.id === FREE_SAMPLE_ID);
+    const isBaseline = state.currentSample === FREE_SAMPLE_ID || (sample && text.trim() === sample.text.trim());
+    if (!isBaseline && wordCount(text) > FREE_EXCERPT_WORDS) {
+      unlock("Full lease scanning");
+      showToast("Free scans cover a short excerpt (up to " + FREE_EXCERPT_WORDS + " words) or the baseline sample");
+      return;
+    }
+    if (state.currentSample && state.currentSample !== FREE_SAMPLE_ID) {
+      unlock("More sample leases");
+      return;
+    }
   }
   state.currentText = text;
   const result = await scanText(text);
@@ -239,6 +289,36 @@ function clearScan() {
   renderScore(null);
   renderSamples();
   updateWordCount();
+}
+
+function applyEmailGate() {
+  const card = $("email-card");
+  if (!card || !gate) return;
+  let panel = card.querySelector(":scope > .cf-email-lock");
+  if (!isPro() && !panel) {
+    panel = document.createElement("div");
+    panel.className = "cf-email-lock";
+    panel.innerHTML = gate.panel("The polite counter-email builder is part of Pro", "Turn the flags found in your lease into a ready-to-send, polite request to your landlord.");
+    card.appendChild(panel);
+  }
+  if (isPro() && panel) panel.remove();
+  Array.from(card.children).forEach((ch) => { if (ch !== panel) ch.hidden = !isPro() && !card.hidden ? true : false; });
+  if (isPro()) Array.from(card.children).forEach((ch) => { ch.hidden = false; });
+}
+
+function applyGating() {
+  const locked = !isPro();
+  document.querySelectorAll(".nav-tab").forEach((b) => {
+    if (gate) gate.markTab(b, locked && (b.dataset.tab === "checklist" || b.dataset.tab === "saved"));
+  });
+  const saveBtn = $("save-scan-btn");
+  if (saveBtn && gate) gate.markTab(saveBtn, locked);
+  applyEmailGate();
+  if (locked && (state.tab === "checklist" || state.tab === "saved")) {
+    state.tab = "scanner";
+    document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === "scanner"));
+    document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-scanner"));
+  }
 }
 
 /* ---------- Saved scans ---------- */
@@ -318,16 +398,26 @@ async function openSaved(id) {
 
 /* ---------- Library ---------- */
 function renderLibrary() {
+  renderLibraryInner();
+}
+
+function renderLibraryInner() {
   const chips = ["All", ...CATEGORIES];
   $("category-chips").innerHTML = chips
     .map((c) => '<button type="button" class="chip' + (state.library.category === c ? " active" : "") + '" data-category="' + esc(c) + '">' + esc(c) + "</button>")
     .join("");
   const list = filterClauses(state.clauses, state.library);
-  $("library-count").textContent = list.length + " of " + state.clauses.length + " trap clauses";
+  $("library-count").textContent = list.length + " of " + state.clauses.length + " trap clauses" +
+    (isPro() ? "" : " · " + FREE_CLAUSE_COUNT + " readable on Free");
   $("library-list").innerHTML = list.length
     ? list
         .map(
           (c) =>
+            clauseLocked(c.id)
+              ? '<article class="lib-card cf-locked-item" data-cf-locked="1" data-cf-feature="The full clause encyclopedia" role="button" tabindex="0"><div class="flag-top"><div><h3>' + esc(c.title) + " " + gate.pill +
+                '</h3><div class="flag-meta">' + esc(c.category) + '</div></div><span class="sev-badge ' + sevClass(c.severity) + '">' + esc(c.severity) + "</span></div>" +
+                '<p class="muted">This clause entry is part of Pro. Unlock Pro to read what it looks like, why it hurts and the polite counter-wording.</p></article>'
+              :
             '<article class="lib-card ' + sevClass(c.severity) + '"><div class="flag-top"><div><h3>' + esc(c.title) + '</h3><div class="flag-meta">' + esc(c.category) +
             '</div></div><span class="sev-badge ' + sevClass(c.severity) + '">' + esc(c.severity) + "</span></div>" +
             '<p><span class="label">What it usually looks like:</span></p><p class="looks-like">' + esc(c.looksLike) + "</p>" +
@@ -412,12 +502,26 @@ function renderFeeTotals() {
 /* ---------- Events ---------- */
 function bindEvents() {
   document.querySelectorAll(".nav-tab").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest && e.target.closest("[data-cf-locked]");
+    if (el && !isPro()) {
+      e.preventDefault();
+      e.stopPropagation();
+      unlock(el.getAttribute("data-cf-feature") || "This");
+    }
+  }, true);
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const el = e.target.closest && e.target.closest('[data-cf-locked][role="button"]');
+    if (el && !isPro()) { e.preventDefault(); unlock(el.getAttribute("data-cf-feature") || "This"); }
+  });
 
   $("sample-row").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-sample]");
     if (!btn) return;
     const s = state.samples.find((x) => x.id === btn.dataset.sample);
     if (!s) return;
+    if (!isPro() && s.id !== FREE_SAMPLE_ID) { unlock("More sample leases"); return; }
     state.currentSample = s.id;
     $("lease-text").value = s.text;
     $("scan-label").value = s.title;
@@ -435,7 +539,7 @@ function bindEvents() {
   });
   $("scan-btn").addEventListener("click", runScan);
   $("clear-btn").addEventListener("click", clearScan);
-  $("save-scan-btn").addEventListener("click", saveCurrentScan);
+  $("save-scan-btn").addEventListener("click", () => { if (!isPro()) { unlock("Saved scans"); return; } saveCurrentScan(); });
   $("copy-email-btn").addEventListener("click", () => copyText($("counter-email").value, "Counter-email copied"));
 
   document.body.addEventListener("click", (e) => {
@@ -532,6 +636,20 @@ function bindEvents() {
 
 /* ---------- Init ---------- */
 async function init() {
+  if (window.ClayFolksPro && window.ClayFolksProConfig) {
+    const cfg = window.ClayFolksProConfig;
+    pro = window.ClayFolksPro.init({
+      app: cfg.slug, buyAppUrl: cfg.buyAppUrl, buyAllUrl: cfg.buyAllUrl,
+      freeLabel: "Free · 11 of 44 clauses",
+      onChange: function () {
+        if (!state.clauses.length) return;
+        applyGating();
+        renderSamples();
+        renderLibrary();
+        if (state.current) renderResults(state.current);
+      }
+    });
+  }
   try {
     const [clausesRes, samplesRes, checklist] = await Promise.all([
       loadResource("clauses"),
@@ -596,6 +714,8 @@ async function init() {
     }
     clearScan();
   }
+  applyGating();
+  renderSamples();
   if (tab && ["scanner", "library", "checklist", "saved"].includes(tab)) setTab(tab);
   const focus = params.get("focus");
   if (focus) {

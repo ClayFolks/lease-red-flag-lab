@@ -83,6 +83,7 @@ test("author credit appears only in the allowed manifests, hidden comments, and 
     "api/server.js",
     "mobile/App.js",
     "tests/pwa.test.mjs",
+    "web/js/pro-gate.js",
   ]);
   const hits = [];
   for (const f of textFiles()) {

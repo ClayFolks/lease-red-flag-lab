@@ -6,6 +6,31 @@ An interactive apartment-lease clause checker that scans pasted lease text (or o
 
 > Lease Red-Flag Lab is an informational checklist, not legal advice. Lease laws vary by state and city.
 
+## Free vs. Pro
+
+The web app is free for its core features (about 25% of the features). A one-time license key unlocks the rest.
+
+**Free for everyone:**
+
+- Scan the balanced baseline sample lease, or a short pasted excerpt (up to 80 words)
+- Lease Risk Score and highlighted flags
+- Clause encyclopedia: the first 11 of 44 clauses
+
+**Pro unlocks:**
+
+- Full paste-and-scan of any lease, and the other 4 sample leases
+- Polite counter-email builder
+- The other 33 encyclopedia clauses
+- Move-in and pre-signing checklist
+- Hidden monthly cost adder
+- Saved scans
+
+- [$4.99 App Pro License](https://payhip.com/b/8Evhi)
+- [$19.99 ClayFolks All-Access Pass (All 12 Apps)](https://payhip.com/b/DQT94)
+
+To activate, click **Unlock Pro** in the app and paste the license key from your Payhip download PDF.
+The key is checked on your device, and Pro stays unlocked in that browser until you click **Clear / Lock**.
+
 ## Key Features
 
 - **Paste & Scan Lease Text:** Paste any lease paragraph or load one of 5 sample leases. A pattern and keyword scanner highlights matched clauses by severity (**High**, **Medium**, **Watch**), computes a Lease Risk Score (0–100) shown on a pure-SVG gauge, breaks flags down by category, and explains each flag in plain English. Click a highlight to jump to its flag.
