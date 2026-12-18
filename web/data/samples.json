@@ -1,0 +1,32 @@
+[
+  {
+    "id": "downtown-highrise",
+    "title": "Downtown High-Rise (12-month)",
+    "blurb": "Fee-heavy building lease with auto-renewal and daily late fees.",
+    "text": "RESIDENTIAL LEASE AGREEMENT - Unit 1408\n\n1. RENT. Monthly rent is $2,150 due on the 1st of each month. There is no grace period. A late fee of $75 plus $25 for each day rent remains unpaid shall be assessed.\n\n2. FEES. Tenant shall pay a non-refundable administrative fee of $350 upon signing. Tenant agrees to pay a monthly valet trash fee of $35 and an amenity fee of $50. Tenant shall pay a monthly utility billing fee of $8 in addition to allocated utility charges.\n\n3. TERM AND RENEWAL. This lease shall automatically renew for successive 12-month terms unless Tenant gives written notice at least 90 days before expiration. Upon renewal, rent shall be at the then-current market rate as determined by Landlord.\n\n4. DEPOSIT. Tenant shall pay a security deposit of $2,150. The security deposit will be returned within 60 days after move-out.\n\n5. INSURANCE. Tenant must enroll in the Landlord's damage waiver program at $25 per month."
+  },
+  {
+    "id": "private-landlord-duplex",
+    "title": "Private Landlord Duplex",
+    "blurb": "Small-landlord lease that shifts repairs and entry rights.",
+    "text": "LEASE - 22 Maple Street, Lower Unit\n\nCONDITION. Tenant accepts the premises in as-is condition and waives any warranty of habitability.\n\nREPAIRS. Tenant shall be responsible for all repairs and maintenance of the premises, including plumbing and heating. Tenant is responsible for all appliance and HVAC repairs, including replacement. Tenant shall be responsible for all pest control and extermination costs.\n\nENTRY. Landlord may enter the premises at any time without prior notice.\n\nDEPOSIT. Landlord may deduct from the deposit the cost of repairs, including normal wear and tear. Tenant shall be charged for full carpet replacement regardless of the carpet's age.\n\nLIABILITY. Landlord shall not be liable for any injury or damage, including that caused by Landlord's negligence."
+  },
+  {
+    "id": "student-shared-house",
+    "title": "Student Shared House",
+    "blurb": "Room-by-room lease with guest fees, roommate fees, and deposit forfeiture.",
+    "text": "ROOM LEASE AGREEMENT - 410 College Ave\n\nOCCUPANCY. Guests staying more than 7 days in any month will incur a guest fee of $50 per day. An unauthorized occupant fee of $500 per month will be charged for any violation of occupancy limits. Tenant shall not sublet or assign the premises under any circumstances. A roommate replacement fee of $300 applies to any change in occupants.\n\nNOTICE. If Tenant fails to give 60 days' notice, the security deposit shall be forfeited. Tenant must provide at least 90 days' written notice of intent to vacate.\n\nPAYMENTS. A returned payment fee of $75 will be charged for any payment returned by the bank.\n\nDISPUTES. Tenant waives the right to a jury trial in any dispute arising from this lease. Tenant shall pay all attorney's fees and costs incurred by Landlord in enforcing this lease."
+  },
+  {
+    "id": "suburban-townhome",
+    "title": "Suburban Townhome (Managed)",
+    "blurb": "Early-termination penalties, holdover rent, and broad indemnity.",
+    "text": "TOWNHOME LEASE - 9 Birch Court\n\nEARLY MOVE-OUT. If Tenant terminates early, Tenant shall pay an early termination fee equal to three months' rent. Tenant shall also pay a reletting fee equal to 85% of one month's rent to break the lease.\n\nHOLDOVER. If Tenant remains after expiration, Tenant shall pay holdover rent equal to 200% of the monthly rent.\n\nSALE. Landlord may terminate this lease upon 30 days' notice in the event of a sale of the property.\n\nDEPOSIT. Tenant shall pay a security deposit equal to three months' rent, plus last month's rent. The security deposit, less lawful deductions, will be refunded within 30 days.\n\nINDEMNITY. Tenant shall indemnify and hold Landlord harmless from any and all claims, regardless of cause. Any dispute arising under this lease shall be resolved exclusively by binding arbitration."
+  },
+  {
+    "id": "tenant-friendly-baseline",
+    "title": "Mostly Balanced Lease (baseline)",
+    "blurb": "A fairer lease with clear notice, a refundable deposit, and landlord repairs. Expect few or no flags.",
+    "text": "RESIDENTIAL LEASE - 315 Oak Lane, Apt 2\n\nRENT. Monthly rent is $1,480, due on the 1st, with a five-day grace period before a flat late fee of 5% of monthly rent.\n\nTERM. The lease term is 12 months. Either party may end the tenancy at the end of the term with 30 days' written notice. Notice may be delivered by email with confirmation.\n\nDEPOSIT. The security deposit of one month's rent is refundable, less documented damage beyond normal wear and tear, and will be returned with an itemized statement within 30 days after move-out.\n\nREPAIRS. Landlord shall keep the premises safe and habitable and maintain plumbing, heating, electrical systems, and appliances. Landlord will give at least 24 hours' notice before entry, except in emergencies.\n\nFEES. There are no mandatory monthly add-on fees. Water and trash are included in the rent."
+  }
+]

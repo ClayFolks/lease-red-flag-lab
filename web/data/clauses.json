@@ -1,0 +1,603 @@
+[
+  {
+    "id": "nonrefundable-admin-fee",
+    "title": "Non-refundable \"administrative\" fee",
+    "category": "Fees & Penalties",
+    "severity": "High",
+    "patterns": [
+      "non-?refundable\\s+(administrative|admin|\\w+\\s+administrative|processing|application|move-?in|amenity|cleaning|redecorating)\\s+fee",
+      "administrative fee of \\$[\\d,]+[^.]{0,60}non-?refundable"
+    ],
+    "looksLike": "\"Tenant shall pay a non-refundable administrative fee of $350 upon signing.\"",
+    "whyItHurts": "Labels a deposit as a fee so it never comes back, even if the unit is left spotless. Several states treat anything called a deposit as refundable no matter the label.",
+    "counterWording": "Could you clarify whether the $350 administrative fee is refundable at move-out? I would be comfortable if it were credited toward the security deposit or refunded when the lease is not renewed."
+  },
+  {
+    "id": "late-fee-excessive",
+    "title": "Late fee that grows every day",
+    "category": "Fees & Penalties",
+    "severity": "High",
+    "patterns": [
+      "late fee of \\$[\\d,]+[^.]{0,80}(per day|each day|for each day|daily)",
+      "(per day|each day|daily)[^.]{0,40}late (fee|charge)",
+      "late (fee|charge) of \\d{2,}\\s?%"
+    ],
+    "looksLike": "\"A late fee of $75 plus $25 for each day rent remains unpaid shall be assessed.\"",
+    "whyItHurts": "Daily late fees can quickly exceed the rent itself. Many states cap late fees at a small percentage of monthly rent or require them to be reasonable.",
+    "counterWording": "Would you be open to a flat late fee with a short grace period, for example 5 days, instead of a daily charge? I would also appreciate the fee being stated as a percentage of monthly rent."
+  },
+  {
+    "id": "no-grace-period",
+    "title": "No grace period before late fees",
+    "category": "Fees & Penalties",
+    "severity": "Watch",
+    "patterns": [
+      "no grace period",
+      "without (a |any )?grace period",
+      "late fee[^.]{0,60}on the (second|2nd) day"
+    ],
+    "looksLike": "\"Rent is due on the 1st. There is no grace period.\"",
+    "whyItHurts": "Bank transfers and paydays do not always land exactly on the 1st, so a missing grace period turns small timing slips into fees.",
+    "counterWording": "Could we add a short grace period, such as three to five days, before any late fee applies? I always plan to pay on time and would appreciate a little flexibility for bank processing."
+  },
+  {
+    "id": "early-termination-penalty",
+    "title": "Large early-termination penalty",
+    "category": "Fees & Penalties",
+    "severity": "High",
+    "patterns": [
+      "early termination (fee|penalty|charge)[^.]{0,80}(\\d+|two|three|four)\\s*(months|month's)",
+      "terminate (this lease )?early[^.]{0,80}pay[^.]{0,40}(months|month's) rent",
+      "liquidated damages of [^.]{0,40}(months|month's) rent"
+    ],
+    "looksLike": "\"If Tenant terminates early, Tenant shall pay an early termination fee equal to three months' rent.\"",
+    "whyItHurts": "A flat multi-month penalty ignores whether the landlord re-rents the unit. Many states require landlords to make reasonable efforts to re-rent and credit that rent.",
+    "counterWording": "If I ever needed to leave early, could the early-termination amount be limited to rent until the unit is re-rented, rather than a flat multi-month fee? I am happy to give generous written notice."
+  },
+  {
+    "id": "reletting-fee",
+    "title": "Reletting or \"lease break\" fee",
+    "category": "Fees & Penalties",
+    "severity": "Medium",
+    "patterns": [
+      "re-?letting fee",
+      "lease break fee",
+      "buy-?out fee"
+    ],
+    "looksLike": "\"Tenant shall pay a reletting fee equal to 85% of one month's rent to break the lease.\"",
+    "whyItHurts": "Reletting fees are charged on top of rent owed until a new tenant moves in, so the real cost of leaving can be much higher than advertised.",
+    "counterWording": "Could you explain how the reletting fee interacts with rent owed until the unit is re-rented? I would like the lease to state that any rent collected from a replacement tenant is credited back to me."
+  },
+  {
+    "id": "returned-payment-fee",
+    "title": "Steep returned-payment fee",
+    "category": "Fees & Penalties",
+    "severity": "Watch",
+    "patterns": [
+      "returned (payment|check|cheque) fee",
+      "nsf fee",
+      "insufficient funds fee"
+    ],
+    "looksLike": "\"A returned payment fee of $75 will be charged for any payment returned by the bank.\"",
+    "whyItHurts": "Returned-payment fees are often capped by state law, and bank errors can trigger them even when funds were available.",
+    "counterWording": "Could the returned-payment fee be set to the bank's actual charge, and waived if the return was caused by a bank error?"
+  },
+  {
+    "id": "mandatory-valet-trash",
+    "title": "Mandatory valet trash or amenity fee",
+    "category": "Fees & Penalties",
+    "severity": "Medium",
+    "patterns": [
+      "valet trash",
+      "trash valet",
+      "amenity fee",
+      "community fee",
+      "convenience fee of \\$"
+    ],
+    "looksLike": "\"Tenant agrees to pay a monthly valet trash fee of $35 and an amenity fee of $50.\"",
+    "whyItHurts": "Mandatory monthly add-ons raise the real rent without appearing in the advertised price, and they are hard to compare across listings.",
+    "counterWording": "Could the valet trash and amenity fees be itemized in the lease, and could we discuss folding them into the base rent so the total monthly cost is clear?"
+  },
+  {
+    "id": "utility-admin-markup",
+    "title": "Utility billing or admin markup",
+    "category": "Fees & Penalties",
+    "severity": "Medium",
+    "patterns": [
+      "utility (billing|admin|administration|service) fee",
+      "ratio utility billing",
+      "rubs",
+      "billing fee[^.]{0,40}utilit"
+    ],
+    "looksLike": "\"Tenant shall pay a monthly utility billing fee of $8 in addition to allocated utility charges.\"",
+    "whyItHurts": "Allocated utility billing plus service fees can add charges you cannot verify against the actual meter.",
+    "counterWording": "Would it be possible to see how utility charges are allocated, and to remove the monthly billing fee? I would appreciate copies of the underlying utility bills on request."
+  },
+  {
+    "id": "rent-increase-anytime",
+    "title": "Rent increase at landlord's discretion",
+    "category": "Fees & Penalties",
+    "severity": "High",
+    "patterns": [
+      "increase the rent at any time",
+      "rent may be increased at (the )?landlord'?s (sole )?discretion",
+      "landlord may change the rent[^.]{0,40}(any time|upon \\d+ days)"
+    ],
+    "looksLike": "\"Landlord may increase the rent at any time upon 30 days' written notice.\"",
+    "whyItHurts": "In a fixed-term lease the rent should stay fixed. An open-ended increase clause removes the main reason to sign a term lease.",
+    "counterWording": "Could we confirm in writing that the monthly rent will remain fixed for the full lease term, with any change applying only at renewal and with proper notice?"
+  },
+  {
+    "id": "attorney-fees-one-sided",
+    "title": "One-sided attorney-fee clause",
+    "category": "Fees & Penalties",
+    "severity": "Medium",
+    "patterns": [
+      "tenant shall (pay|reimburse)[^.]{0,60}attorney'?s? fees",
+      "tenant agrees to pay[^.]{0,40}(legal|attorney) fees",
+      "all costs of collection[^.]{0,60}tenant"
+    ],
+    "looksLike": "\"Tenant shall pay all attorney's fees and costs incurred by Landlord in enforcing this lease.\"",
+    "whyItHurts": "If only the tenant pays the winner's legal fees, disputes become one-sided and tenants may give up valid claims.",
+    "counterWording": "Could the attorney-fee clause be made mutual, so that whichever party prevails in a dispute may recover reasonable fees?"
+  },
+  {
+    "id": "auto-renewal-trap",
+    "title": "Automatic renewal with long notice window",
+    "category": "Auto-Renewal & Notice",
+    "severity": "High",
+    "patterns": [
+      "automatically renew",
+      "auto-?renew(al|s)?",
+      "shall renew automatically",
+      "renew for (a )?(successive|additional) (term|period)"
+    ],
+    "looksLike": "\"This lease shall automatically renew for successive 12-month terms unless Tenant gives written notice at least 90 days before expiration.\"",
+    "whyItHurts": "Miss the notice window and you can be locked into another full year, sometimes at a higher rent.",
+    "counterWording": "Could automatic renewal convert the lease to month-to-month instead of a new 12-month term, and could the notice period be reduced to 30 days? I would also appreciate a reminder from your office before the notice deadline."
+  },
+  {
+    "id": "long-notice-period",
+    "title": "Unusually long move-out notice",
+    "category": "Auto-Renewal & Notice",
+    "severity": "Medium",
+    "patterns": [
+      "notice[^.]{0,60}(at least|no less than|minimum of)\\s*(60|sixty|90|ninety|120)\\s*(\\(\\d+\\)\\s*)?days",
+      "(60|sixty|90|ninety|120)\\s*(\\(\\d+\\)\\s*)?days'?\\s*(prior |advance |written )?notice"
+    ],
+    "looksLike": "\"Tenant must provide at least 90 days' written notice of intent to vacate.\"",
+    "whyItHurts": "Long notice windows are easy to miss, and missing one can trigger extra rent or renewal.",
+    "counterWording": "Would you consider a 30-day notice period for move-out? If 60 or 90 days is required, could the lease include the exact calendar deadline?"
+  },
+  {
+    "id": "renewal-rent-increase",
+    "title": "Renewal rent set by landlord",
+    "category": "Auto-Renewal & Notice",
+    "severity": "Medium",
+    "patterns": [
+      "renew(al)?[^.]{0,60}at (the )?(then[- ]current |prevailing )?market rate",
+      "rent (for|upon) (any )?renewal[^.]{0,60}(determined|set) by (the )?landlord",
+      "increased rent[^.]{0,40}renew"
+    ],
+    "looksLike": "\"Upon renewal, rent shall be at the then-current market rate as determined by Landlord.\"",
+    "whyItHurts": "The renewal price is unknown when you sign, so budgeting for a second year is guesswork.",
+    "counterWording": "Could the lease state a maximum renewal increase, or require that any renewal rent be offered in writing at least 60 days before the term ends?"
+  },
+  {
+    "id": "holdover-penalty",
+    "title": "Holdover rent at double or triple",
+    "category": "Auto-Renewal & Notice",
+    "severity": "Medium",
+    "patterns": [
+      "hold-?over[^.]{0,80}(double|twice|triple|200\\s?%|150\\s?%|two times|2x|three times)",
+      "(double|twice|200\\s?%)[^.]{0,30}(the )?(monthly )?rent[^.]{0,40}hold"
+    ],
+    "looksLike": "\"If Tenant remains after expiration, Tenant shall pay holdover rent equal to 200% of the monthly rent.\"",
+    "whyItHurts": "A move-out delayed by a few days, sometimes for reasons outside your control, can cost double rent for a whole month.",
+    "counterWording": "Could holdover rent be prorated daily at the regular rent rate for short overstays, rather than charged at double the monthly rent?"
+  },
+  {
+    "id": "month-to-month-short-notice",
+    "title": "Landlord can end month-to-month on short notice",
+    "category": "Auto-Renewal & Notice",
+    "severity": "Watch",
+    "patterns": [
+      "landlord may terminate[^.]{0,80}(\\d+|seven|ten|fifteen)[- ]days?'?\\s*(written )?notice",
+      "terminate (the )?(month-to-month )?tenancy[^.]{0,40}(7|10|15) days"
+    ],
+    "looksLike": "\"Landlord may terminate the month-to-month tenancy with 10 days' written notice.\"",
+    "whyItHurts": "Very short notice from the landlord leaves little time to find a new home, and may be shorter than state law allows.",
+    "counterWording": "Could the notice period for ending a month-to-month tenancy be the same for both parties, and at least 30 days?"
+  },
+  {
+    "id": "notice-only-certified",
+    "title": "Notice accepted only in a narrow form",
+    "category": "Auto-Renewal & Notice",
+    "severity": "Watch",
+    "patterns": [
+      "notice[^.]{0,80}only (if|by|when)[^.]{0,20}certified mail",
+      "shall be deemed given only",
+      "email (notice|shall) not (be )?(constitute|accepted)"
+    ],
+    "looksLike": "\"Notice of non-renewal shall be valid only if sent by certified mail.\"",
+    "whyItHurts": "If email or hand delivery does not count, a notice you thought you gave may be treated as never sent.",
+    "counterWording": "Could the lease accept written notice by email with confirmation, in addition to certified mail, so there is a clear record for both of us?"
+  },
+  {
+    "id": "landlord-termination-for-sale",
+    "title": "Lease ends early if the building is sold",
+    "category": "Auto-Renewal & Notice",
+    "severity": "Medium",
+    "patterns": [
+      "(sale|sold) of the (property|premises|building)[^.]{0,80}terminat",
+      "terminat[^.]{0,60}(upon|in the event of) (a |the )?sale"
+    ],
+    "looksLike": "\"Landlord may terminate this lease upon 30 days' notice in the event of a sale of the property.\"",
+    "whyItHurts": "You could lose your home mid-lease even though you followed every rule, and relocation costs fall on you.",
+    "counterWording": "Could the lease confirm that it remains in effect for the full term if the property is sold, with the new owner taking over the landlord's obligations?"
+  },
+  {
+    "id": "deposit-nonrefundable",
+    "title": "Security deposit labeled non-refundable",
+    "category": "Security Deposit",
+    "severity": "High",
+    "patterns": [
+      "non-?refundable (security )?deposit",
+      "deposit[^.]{0,40}(is|shall be|will be) non-?refundable"
+    ],
+    "looksLike": "\"Tenant shall pay a non-refundable security deposit of $1,200.\"",
+    "whyItHurts": "A security deposit is meant to be returned minus documented damage. Calling it non-refundable removes that protection.",
+    "counterWording": "Could the lease state that the security deposit is refundable, less any documented damages beyond normal wear and tear, within the time required by state law?"
+  },
+  {
+    "id": "normal-wear-deduction",
+    "title": "Deductions for normal wear and tear",
+    "category": "Security Deposit",
+    "severity": "High",
+    "patterns": [
+      "(including|includes) normal wear and tear",
+      "deduct[^.]{0,60}normal wear",
+      "normal wear and tear[^.]{0,40}(charged|deducted)"
+    ],
+    "looksLike": "\"Landlord may deduct from the deposit the cost of repairs, including normal wear and tear.\"",
+    "whyItHurts": "Normal wear and tear is ordinary aging, such as faded paint or worn carpet, and tenants are generally not responsible for it.",
+    "counterWording": "Could the deposit clause say that deductions are limited to damage beyond normal wear and tear, with an itemized list and receipts?"
+  },
+  {
+    "id": "carpet-full-replacement",
+    "title": "Full carpet or paint replacement charge",
+    "category": "Security Deposit",
+    "severity": "Medium",
+    "patterns": [
+      "replace (the )?carpet[^.]{0,60}(regardless|entire|full)",
+      "carpet replacement[^.]{0,60}(tenant|regardless)",
+      "repaint[^.]{0,40}(at|charged to) tenant'?s expense",
+      "professional cleaning[^.]{0,40}(required|mandatory)"
+    ],
+    "looksLike": "\"Tenant shall be charged for full carpet replacement regardless of the carpet's age.\"",
+    "whyItHurts": "Charging full replacement cost for an old carpet shifts the landlord's normal upkeep onto the tenant.",
+    "counterWording": "Could carpet or paint charges be prorated based on age and limited to damage beyond normal wear and tear?"
+  },
+  {
+    "id": "deposit-return-delay",
+    "title": "Long or unspecified deposit return time",
+    "category": "Security Deposit",
+    "severity": "Medium",
+    "patterns": [
+      "deposit[^.]{0,80}within\\s*(45|sixty|60|90|ninety)\\s*(\\(\\d+\\)\\s*)?days",
+      "deposit[^.]{0,60}(at landlord'?s discretion|reasonable time)"
+    ],
+    "looksLike": "\"The security deposit will be returned within 90 days after move-out, at Landlord's discretion.\"",
+    "whyItHurts": "Many states require deposits back within 14 to 45 days with an itemized statement. Vague timing makes it hard to follow up.",
+    "counterWording": "Could the lease state that the deposit, with an itemized list of any deductions, will be returned within the period required by state law?"
+  },
+  {
+    "id": "deposit-exceeds-cap",
+    "title": "Deposit larger than one or two months' rent",
+    "category": "Security Deposit",
+    "severity": "Medium",
+    "patterns": [
+      "deposit (equal to|of)\\s*(two|three|2|3)\\s*(months|month's)",
+      "security deposit[^.]{0,40}(two|three) months'? rent",
+      "last month'?s rent[^.]{0,40}(plus|and)[^.]{0,30}deposit"
+    ],
+    "looksLike": "\"Tenant shall pay a security deposit equal to three months' rent, plus last month's rent.\"",
+    "whyItHurts": "Large upfront sums tie up cash you may need for moving, and some states cap deposits at one or two months' rent.",
+    "counterWording": "Would you consider a security deposit of one month's rent? I am happy to provide references and proof of income."
+  },
+  {
+    "id": "deposit-no-interest-commingled",
+    "title": "Deposit may be used by landlord during tenancy",
+    "category": "Security Deposit",
+    "severity": "Watch",
+    "patterns": [
+      "deposit[^.]{0,80}(comminglw*|use[sd]? (it|the (security )?deposit) for any purpose)",
+      "comminglw*[^.]{0,60}deposit",
+      "landlord may use the (security )?deposit[^.]{0,40}(during|at any time)"
+    ],
+    "looksLike": "\"Landlord may commingle the security deposit with other funds and use it for any purpose during the tenancy.\"",
+    "whyItHurts": "Some states require deposits to be held in a separate account, sometimes with interest, so the money is there at move-out.",
+    "counterWording": "Could the lease note where the security deposit will be held and whether any interest will be paid, as required by local law?"
+  },
+  {
+    "id": "deposit-forfeit-notice",
+    "title": "Deposit forfeited for notice mistakes",
+    "category": "Security Deposit",
+    "severity": "High",
+    "patterns": [
+      "forfeit[^.]{0,40}(security )?deposit",
+      "(security )?deposit[^.]{0,40}(shall be|will be|is) forfeited"
+    ],
+    "looksLike": "\"If Tenant fails to give 60 days' notice, the security deposit shall be forfeited.\"",
+    "whyItHurts": "Forfeiture clauses take the whole deposit for a paperwork slip, regardless of the unit's condition.",
+    "counterWording": "Could the forfeiture language be removed, so that the deposit is returned based on the unit's condition and any actual unpaid amounts?"
+  },
+  {
+    "id": "tenant-all-repairs",
+    "title": "Tenant responsible for all repairs",
+    "category": "Repairs & Entry",
+    "severity": "High",
+    "patterns": [
+      "tenant (shall be|is|will be) responsible for all (repairs|maintenance)",
+      "all repairs[^.]{0,40}(at|shall be at) tenant'?s (sole )?(expense|cost)",
+      "tenant shall maintain and repair[^.]{0,60}(all|including) (structural|plumbing|heating|electrical)"
+    ],
+    "looksLike": "\"Tenant shall be responsible for all repairs and maintenance of the premises, including plumbing and heating.\"",
+    "whyItHurts": "Landlords are generally responsible for keeping a unit safe and habitable, including major systems like heat, plumbing, and structure.",
+    "counterWording": "Could the lease clarify that the landlord remains responsible for structural, plumbing, heating, and electrical repairs, with the tenant responsible only for damage caused by the tenant?"
+  },
+  {
+    "id": "habitability-waiver",
+    "title": "Waiver of habitability or \"as-is\" condition",
+    "category": "Repairs & Entry",
+    "severity": "High",
+    "patterns": [
+      "as[- ]is condition",
+      "waive[sd]?[^.]{0,60}(warranty of )?habitability",
+      "no warranty[^.]{0,40}(habitability|fitness)"
+    ],
+    "looksLike": "\"Tenant accepts the premises in as-is condition and waives any warranty of habitability.\"",
+    "whyItHurts": "The duty to provide a livable home usually cannot be waived, but such clauses discourage tenants from asking for needed repairs.",
+    "counterWording": "Could the as-is and habitability waiver language be removed? I would be glad to complete a move-in condition checklist with you instead."
+  },
+  {
+    "id": "entry-without-notice",
+    "title": "Landlord entry without notice",
+    "category": "Repairs & Entry",
+    "severity": "High",
+    "patterns": [
+      "(enter|access)[^.]{0,60}(at any time|without (prior |advance )?notice)",
+      "without notice[^.]{0,40}(enter|inspection)"
+    ],
+    "looksLike": "\"Landlord may enter the premises at any time without prior notice.\"",
+    "whyItHurts": "Most states require reasonable notice, often 24 hours, before non-emergency entry.",
+    "counterWording": "Could the entry clause require at least 24 hours' written notice, except in genuine emergencies?"
+  },
+  {
+    "id": "tenant-pays-appliance",
+    "title": "Tenant pays for appliance and system failures",
+    "category": "Repairs & Entry",
+    "severity": "Medium",
+    "patterns": [
+      "tenant[^.]{0,40}responsible[^.]{0,60}(appliance|hvac|water heater|furnace)s?\\s*(repairs|replacement)",
+      "appliance repair[^.]{0,40}tenant'?s expense"
+    ],
+    "looksLike": "\"Tenant is responsible for all appliance and HVAC repairs, including replacement.\"",
+    "whyItHurts": "Appliances and HVAC systems wear out with age. Replacing them is normally part of the landlord's ownership costs.",
+    "counterWording": "Could the lease state that the landlord maintains and replaces appliances and HVAC systems, unless damage was caused by tenant misuse?"
+  },
+  {
+    "id": "pest-control-tenant",
+    "title": "Pest control shifted to tenant",
+    "category": "Repairs & Entry",
+    "severity": "Medium",
+    "patterns": [
+      "tenant[^.]{0,40}(responsible|shall pay)[^.]{0,60}pest (control|extermination)",
+      "pest control[^.]{0,40}tenant'?s expense"
+    ],
+    "looksLike": "\"Tenant shall be responsible for all pest control and extermination costs.\"",
+    "whyItHurts": "Infestations often come from building conditions or neighboring units, not from the tenant.",
+    "counterWording": "Could pest control be handled by the landlord unless an infestation is shown to be caused by the tenant?"
+  },
+  {
+    "id": "repair-by-deduction-banned",
+    "title": "Tenant may not withhold rent or repair and deduct",
+    "category": "Repairs & Entry",
+    "severity": "Watch",
+    "patterns": [
+      "shall not withhold rent",
+      "may not (withhold|deduct)[^.]{0,40}rent",
+      "waive[sd]?[^.]{0,40}right to repair and deduct"
+    ],
+    "looksLike": "\"Tenant shall not withhold rent or deduct repair costs under any circumstances.\"",
+    "whyItHurts": "Some states give tenants repair-and-deduct or rent-withholding remedies that a lease cannot remove.",
+    "counterWording": "Could this clause note that it does not limit any tenant remedies provided by state or local law?"
+  },
+  {
+    "id": "tenant-snow-lawn-major",
+    "title": "Tenant takes on major exterior upkeep",
+    "category": "Repairs & Entry",
+    "severity": "Watch",
+    "patterns": [
+      "tenant[^.]{0,40}responsible[^.]{0,60}(roof|structural|exterior) (repairs|maintenance)",
+      "tenant shall[^.]{0,40}(replace|repair) the roof"
+    ],
+    "looksLike": "\"Tenant is responsible for roof, exterior, and structural maintenance.\"",
+    "whyItHurts": "Roofs and structure are core building elements and large expenses that belong with ownership.",
+    "counterWording": "Could roof, exterior, and structural maintenance be confirmed as the landlord's responsibility?"
+  },
+  {
+    "id": "no-sublet-strict",
+    "title": "Absolute ban on subletting or assignment",
+    "category": "Subletting & Guests",
+    "severity": "Watch",
+    "patterns": [
+      "shall not (sublet|sublease|assign)[^.]{0,60}(under any circumstances|without exception)",
+      "no subletting (is )?(permitted|allowed)"
+    ],
+    "looksLike": "\"Tenant shall not sublet or assign the premises under any circumstances.\"",
+    "whyItHurts": "A total ban removes a reasonable fallback if you must relocate for work or family, even with a qualified replacement.",
+    "counterWording": "Would you allow subletting or assignment with your written consent, not to be unreasonably withheld, if I find a qualified replacement tenant?"
+  },
+  {
+    "id": "guest-limits-fees",
+    "title": "Strict guest limits with daily fees",
+    "category": "Subletting & Guests",
+    "severity": "Medium",
+    "patterns": [
+      "guest[s]?[^.]{0,80}(more than|exceed(ing|s)?)\\s*(\\d+|seven|fourteen|three|ten)\\s*(\\(\\d+\\)\\s*)?(days|nights)[^.]{0,60}(fee|\\$|breach|violation)",
+      "guest fee of \\$",
+      "unauthorized occupant fee"
+    ],
+    "looksLike": "\"Guests staying more than 7 days in any month will incur a guest fee of $50 per day.\"",
+    "whyItHurts": "Short limits and daily fees can penalize visiting family or partners and are easy to trigger by accident.",
+    "counterWording": "Could the guest policy allow visits of up to 14 consecutive days without fees, with notice to the office for longer stays?"
+  },
+  {
+    "id": "occupancy-penalty",
+    "title": "Occupancy violation penalty",
+    "category": "Subletting & Guests",
+    "severity": "Medium",
+    "patterns": [
+      "unauthorized occupant[^.]{0,60}(fee|charge|penalty|\\$)",
+      "occupancy violation[^.]{0,40}(fee|\\$)"
+    ],
+    "looksLike": "\"An unauthorized occupant fee of $500 per month will be charged for any violation of occupancy limits.\"",
+    "whyItHurts": "Large monthly penalties for occupancy issues can exceed actual costs and may be added without a chance to fix the issue.",
+    "counterWording": "Could any occupancy concern be addressed first with written notice and a chance to resolve it before any fee applies?"
+  },
+  {
+    "id": "roommate-replacement-fee",
+    "title": "Roommate change or transfer fee",
+    "category": "Subletting & Guests",
+    "severity": "Watch",
+    "patterns": [
+      "roommate (change|replacement|transfer) fee",
+      "lease transfer fee",
+      "tenant replacement fee"
+    ],
+    "looksLike": "\"A roommate replacement fee of $300 applies to any change in occupants.\"",
+    "whyItHurts": "Shared housing changes are common, and flat fees add up when roommates move.",
+    "counterWording": "Could the roommate replacement fee be limited to the actual administrative cost of screening a new roommate?"
+  },
+  {
+    "id": "sublet-landlord-keeps-profit",
+    "title": "Landlord keeps any sublet rent difference",
+    "category": "Subletting & Guests",
+    "severity": "Watch",
+    "patterns": [
+      "sub(let|tenant)[^.]{0,100}shall belong to (the )?landlord",
+      "any excess rent[^.]{0,40}landlord"
+    ],
+    "looksLike": "\"Any rent collected from a subtenant above the monthly rent shall belong to Landlord.\"",
+    "whyItHurts": "Unusual in residential leases, this clause means a sublet cannot reduce your cost even when allowed.",
+    "counterWording": "Could the lease allow me to keep the rent paid by an approved subtenant, since I remain responsible for the full rent?"
+  },
+  {
+    "id": "short-term-rental-penalty",
+    "title": "Short-term rental penalty without cure period",
+    "category": "Subletting & Guests",
+    "severity": "Watch",
+    "patterns": [
+      "short-term rental[^.]{0,80}(penalty|fine|\\$\\d)",
+      "listing[^.]{0,40}(short-term rental|vacation rental)[^.]{0,60}(fine|penalty)"
+    ],
+    "looksLike": "\"Listing the unit on a short-term rental site will result in an immediate $1,000 penalty.\"",
+    "whyItHurts": "Immediate penalties without notice leave no chance to correct a misunderstanding.",
+    "counterWording": "Could the short-term rental clause include written notice and a chance to cure before any penalty is charged?"
+  },
+  {
+    "id": "landlord-negligence-waiver",
+    "title": "Landlord not liable for own negligence",
+    "category": "Liability Waivers",
+    "severity": "High",
+    "patterns": [
+      "landlord shall not be liable[^.]{0,80}(negligence|any cause|injury)",
+      "release[sd]?[^.]{0,60}landlord[^.]{0,60}(negligence|liability)",
+      "not responsible for[^.]{0,40}(injury|damage)[^.]{0,40}negligence"
+    ],
+    "looksLike": "\"Landlord shall not be liable for any injury or damage, including that caused by Landlord's negligence.\"",
+    "whyItHurts": "Clauses excusing a landlord from its own negligence are often unenforceable, but they can discourage valid claims.",
+    "counterWording": "Could the liability clause be revised so that the landlord remains responsible for injury or damage caused by the landlord's own negligence?"
+  },
+  {
+    "id": "tenant-indemnifies-all",
+    "title": "Tenant indemnifies landlord for everything",
+    "category": "Liability Waivers",
+    "severity": "High",
+    "patterns": [
+      "tenant (shall|agrees to) indemnify[^.]{0,120}(any and all|all) (claims|losses|damages)",
+      "hold (the )?landlord harmless[^.]{0,80}(any and all|regardless)"
+    ],
+    "looksLike": "\"Tenant shall indemnify and hold Landlord harmless from any and all claims, regardless of cause.\"",
+    "whyItHurts": "A blanket indemnity can make you pay for problems caused by the landlord, other tenants, or building defects.",
+    "counterWording": "Could the indemnity be limited to claims arising from my own negligence or actions, excluding the landlord's negligence or building conditions?"
+  },
+  {
+    "id": "mandatory-arbitration",
+    "title": "Mandatory binding arbitration",
+    "category": "Liability Waivers",
+    "severity": "Medium",
+    "patterns": [
+      "binding arbitration",
+      "arbitrat[^.]{0,60}(waive|final and binding)",
+      "shall be resolved (exclusively )?by arbitration"
+    ],
+    "looksLike": "\"Any dispute arising under this lease shall be resolved exclusively by binding arbitration.\"",
+    "whyItHurts": "Arbitration can limit appeals and discovery, and costs may be shared even for small claims.",
+    "counterWording": "Could disputes be allowed to go to small claims court, with arbitration optional and agreed by both parties?"
+  },
+  {
+    "id": "jury-trial-waiver",
+    "title": "Jury trial waiver",
+    "category": "Liability Waivers",
+    "severity": "Medium",
+    "patterns": [
+      "waive[sd]?[^.]{0,40}(right to )?(a )?jury trial",
+      "jury (trial )?waiver"
+    ],
+    "looksLike": "\"Tenant waives the right to a jury trial in any dispute arising from this lease.\"",
+    "whyItHurts": "Giving up a jury trial in advance narrows your options if a serious dispute arises.",
+    "counterWording": "Could the jury trial waiver be removed so both parties keep their normal options if a dispute arises?"
+  },
+  {
+    "id": "class-action-waiver",
+    "title": "Class action waiver",
+    "category": "Liability Waivers",
+    "severity": "Watch",
+    "patterns": [
+      "waive[sd]?[^.]{0,60}class action",
+      "not (participate|join)[^.]{0,40}class"
+    ],
+    "looksLike": "\"Tenant waives any right to participate in a class action against Landlord.\"",
+    "whyItHurts": "For small repeated charges, a class action may be the only practical way to challenge them.",
+    "counterWording": "Could the class action waiver be removed from the lease?"
+  },
+  {
+    "id": "damage-waiver-required",
+    "title": "Required damage waiver instead of insurance",
+    "category": "Liability Waivers",
+    "severity": "Medium",
+    "patterns": [
+      "damage waiver (fee|program)",
+      "liability waiver (fee|program)",
+      "resident benefit package"
+    ],
+    "looksLike": "\"Tenant must enroll in the Landlord's damage waiver program at $25 per month.\"",
+    "whyItHurts": "Damage waivers often protect the landlord, not your belongings, and cost more over a year than renters insurance.",
+    "counterWording": "May I provide proof of my own renters insurance instead of enrolling in the damage waiver program?"
+  },
+  {
+    "id": "contents-loss-waiver",
+    "title": "Tenant bears all loss of belongings",
+    "category": "Liability Waivers",
+    "severity": "Watch",
+    "patterns": [
+      "landlord (is|shall) not (be )?(responsible|liable)[^.]{0,60}(personal property|belongings|contents)",
+      "tenant'?s personal property[^.]{0,40}(tenant'?s own risk|sole risk)"
+    ],
+    "looksLike": "\"Landlord is not responsible for any loss or damage to Tenant's personal property.\"",
+    "whyItHurts": "This is common, but it is a reminder that renters insurance is worth budgeting for, and losses caused by landlord negligence may still be covered by law.",
+    "counterWording": "Could this clause clarify that it does not apply to loss or damage caused by the landlord's negligence or failure to maintain the property?"
+  }
+]
