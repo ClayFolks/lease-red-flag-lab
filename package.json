@@ -1,0 +1,24 @@
+{
+  "name": "lease-red-flag-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive apartment-lease clause checker that flags hidden fees, auto-renewal traps, repair-shifting, and deposit pitfalls in plain English.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://clayfolks.github.io/lease-red-flag-lab/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClayFolks/lease-red-flag-lab.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node api/server.js",
+    "sync": "node scripts/sync-data.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
