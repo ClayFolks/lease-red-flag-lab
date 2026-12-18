@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Made by Farbod Yekta. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Interactive apartment-lease clause checker that flags hidden fees, auto-renewal traps, repair-shifting, and security-deposit pitfalls in plain English.">
+  <title>Lease Red-Flag Lab — Apartment Lease Clause Checker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="" class="brand-icon" width="40" height="40">
+        <div>
+          <h1 class="brand-title">Lease Red-Flag Lab</h1>
+          <p class="brand-sub">Spot hidden fees, auto-renewal traps, and deposit pitfalls before you sign</p>
+        </div>
+      </div>
+      <span id="engine-badge" class="engine-badge" title="Where the scan runs">Loading…</span>
+    </div>
+    <nav class="container nav-tabs" aria-label="Main sections">
+      <button class="nav-tab active" data-tab="scanner" type="button">Scan Lease</button>
+      <button class="nav-tab" data-tab="library" type="button">Clause Library <span class="pill-count" id="clause-count-pill">44</span></button>
+      <button class="nav-tab" data-tab="checklist" type="button">Checklist &amp; Fees</button>
+      <button class="nav-tab" data-tab="saved" type="button">Saved Scans <span class="pill-count" id="saved-count-pill">0</span></button>
+    </nav>
+  </header>
+
+  <div class="disclaimer-bar">
+    <div class="container">Educational checklist only, not legal advice. Lease laws vary by state and city, so check local tenant resources for your situation.</div>
+  </div>
+
+  <main class="container main-content">
+    <!-- VIEW 1: SCANNER -->
+    <section id="view-scanner" class="view active">
+      <div class="scan-grid">
+        <div class="card scan-input-card">
+          <div class="card-head">
+            <h2>Paste your lease text</h2>
+            <p class="muted">Scanning runs on your device. Nothing you paste is stored unless you save the scan.</p>
+          </div>
+          <div class="sample-row" id="sample-row" aria-label="Sample leases"></div>
+          <label class="sr-only" for="lease-text">Lease text</label>
+          <textarea id="lease-text" rows="14" spellcheck="false" placeholder="Paste a lease paragraph, section, or the whole agreement here…"></textarea>
+          <div class="scan-actions">
+            <button id="scan-btn" class="btn-primary" type="button">Scan for red flags</button>
+            <button id="clear-btn" class="btn-outline" type="button">Clear</button>
+            <span id="word-count" class="muted small num">0 words</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="scan-label">Scan name (optional)</label>
+              <input id="scan-label" type="text" maxlength="60" placeholder="e.g. 1408 River Tower">
+            </div>
+          </div>
+        </div>
+
+        <div class="card score-card" id="score-card">
+          <div class="card-head"><h2>Lease Risk Score</h2></div>
+          <div class="gauge-wrap">
+            <svg id="gauge" viewBox="0 0 220 140" role="img" aria-label="Lease risk score gauge">
+              <path d="M25 120 A85 85 0 0 1 195 120" fill="none" stroke="#e2e8f0" stroke-width="18" stroke-linecap="round"/>
+              <path id="gauge-fill" d="M25 120 A85 85 0 0 1 195 120" fill="none" stroke="#94a3b8" stroke-width="18" stroke-linecap="round" stroke-dasharray="267" stroke-dashoffset="267"/>
+              <text id="gauge-score" x="110" y="104" text-anchor="middle" class="gauge-score">–</text>
+              <text x="110" y="126" text-anchor="middle" class="gauge-sub">out of 100</text>
+            </svg>
+            <div id="risk-level" class="risk-level">Not scanned yet</div>
+          </div>
+          <div class="sev-counts">
+            <div class="sev-count sev-high"><strong id="count-high" class="num">0</strong><span>High</span></div>
+            <div class="sev-count sev-medium"><strong id="count-medium" class="num">0</strong><span>Medium</span></div>
+            <div class="sev-count sev-watch"><strong id="count-watch" class="num">0</strong><span>Watch</span></div>
+          </div>
+          <div id="category-bars" class="category-bars" aria-label="Flags by category"></div>
+        </div>
+      </div>
+
+      <div id="results" class="results-grid" hidden>
+        <div class="card">
+          <div class="card-head row-between">
+            <h2>Highlighted lease text</h2>
+            <div class="legend">
+              <span><i class="dot sev-high"></i>High</span>
+              <span><i class="dot sev-medium"></i>Medium</span>
+              <span><i class="dot sev-watch"></i>Watch</span>
+            </div>
+          </div>
+          <div id="highlighted-text" class="highlighted-text"></div>
+        </div>
+        <div class="card">
+          <div class="card-head row-between">
+            <h2>Red flags found <span class="pill-count dark" id="flag-count-pill">0</span></h2>
+            <button id="save-scan-btn" class="btn-primary btn-sm" type="button">Save scan</button>
+          </div>
+          <div id="flag-list" class="flag-list"></div>
+        </div>
+      </div>
+
+      <div id="email-card" class="card email-card" hidden>
+        <div class="card-head row-between">
+          <div>
+            <h2>Polite counter-email</h2>
+            <p class="muted">Combines the counter-wording for every flag above. Edit it before sending.</p>
+          </div>
+          <button id="copy-email-btn" class="btn-outline btn-sm" type="button">Copy email</button>
+        </div>
+        <label class="sr-only" for="counter-email">Counter email draft</label>
+        <textarea id="counter-email" rows="12"></textarea>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LIBRARY -->
+    <section id="view-library" class="view">
+      <div class="card library-toolbar">
+        <div class="field search-field">
+          <label for="library-search">Search clauses</label>
+          <input id="library-search" type="search" placeholder="e.g. deposit, renewal, guest fee">
+        </div>
+        <div class="field">
+          <label for="library-severity">Severity</label>
+          <select id="library-severity">
+            <option>All</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Watch</option>
+          </select>
+        </div>
+      </div>
+      <div class="chip-row" id="category-chips" role="group" aria-label="Filter by category"></div>
+      <p id="library-count" class="muted small"></p>
+      <div id="library-list" class="library-grid"></div>
+    </section>
+
+    <!-- VIEW 3: CHECKLIST & FEES -->
+    <section id="view-checklist" class="view">
+      <div class="check-grid">
+        <div class="card">
+          <div class="card-head row-between">
+            <div>
+              <h2>Move-in &amp; pre-signing checklist</h2>
+              <p class="muted">Progress is saved on this device.</p>
+            </div>
+            <button id="reset-checklist-btn" class="btn-outline btn-sm" type="button">Reset</button>
+          </div>
+          <div class="progress-track" aria-hidden="true"><div id="checklist-progress" class="progress-fill"></div></div>
+          <p id="checklist-summary" class="muted small num"></p>
+          <div id="checklist-phases"></div>
+        </div>
+
+        <div class="card fee-card">
+          <div class="card-head">
+            <h2>Hidden Monthly Cost Adder</h2>
+            <p class="muted">See what junk fees add on top of base rent.</p>
+          </div>
+          <div class="field">
+            <label for="base-rent">Base monthly rent ($)</label>
+            <input id="base-rent" type="number" min="0" step="10" value="1850">
+          </div>
+          <div id="fee-rows" class="fee-rows"></div>
+          <button id="add-fee-btn" class="btn-outline btn-sm" type="button">+ Add custom fee</button>
+          <div class="fee-totals">
+            <div class="fee-total-row"><span>Base rent</span><strong id="fee-base" class="num">$0</strong></div>
+            <div class="fee-total-row"><span>Monthly add-on fees</span><strong id="fee-junk" class="num">$0</strong></div>
+            <div class="fee-total-row grand"><span>True monthly cost</span><strong id="fee-monthly" class="num">$0</strong></div>
+            <div class="fee-total-row"><span>True yearly cost</span><strong id="fee-annual" class="num">$0</strong></div>
+          </div>
+          <svg id="fee-chart" class="fee-chart" viewBox="0 0 320 120" role="img" aria-label="Base rent versus add-on fees"></svg>
+          <p id="fee-markup" class="fee-markup"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SAVED -->
+    <section id="view-saved" class="view">
+      <div class="card">
+        <div class="card-head row-between">
+          <div>
+            <h2>Saved scans</h2>
+            <p class="muted">Saved on this device only. Open a scan to review flags or edit its counter-email.</p>
+          </div>
+          <button id="clear-saved-btn" class="btn-outline btn-sm" type="button">Clear all</button>
+        </div>
+        <div id="saved-list" class="saved-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Lease Red-Flag Lab · ClayFolks · MIT License</span>
+      <span>Informational checklist only, not legal advice.</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
