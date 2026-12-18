@@ -1,0 +1,175 @@
+{
+  "phases": [
+    {
+      "id": "before-signing",
+      "title": "Before you sign",
+      "items": [
+        {
+          "id": "bs-read-all",
+          "label": "Read every page, including addenda and house rules",
+          "detail": "Fees and renewal rules are often buried in addenda."
+        },
+        {
+          "id": "bs-scan",
+          "label": "Run the lease text through the scanner and review each flag",
+          "detail": "Note every High flag to raise before signing."
+        },
+        {
+          "id": "bs-total-cost",
+          "label": "Add up the true monthly cost with the fee adder",
+          "detail": "Compare total cost, not just advertised rent."
+        },
+        {
+          "id": "bs-notice-deadline",
+          "label": "Write down the non-renewal notice deadline on your calendar",
+          "detail": "Set a reminder 2 weeks before the deadline."
+        },
+        {
+          "id": "bs-deposit-terms",
+          "label": "Confirm the deposit amount, where it is held, and the return timeline",
+          "detail": "Ask for the return period in writing."
+        },
+        {
+          "id": "bs-promises",
+          "label": "Get verbal promises (repairs, parking, appliances) in writing",
+          "detail": "Ask for an email confirmation of anything promised."
+        },
+        {
+          "id": "bs-counter",
+          "label": "Send polite counter-wording for clauses you want changed",
+          "detail": "Use the copy buttons in the Clause Library."
+        }
+      ]
+    },
+    {
+      "id": "signing",
+      "title": "At signing",
+      "items": [
+        {
+          "id": "sg-copies",
+          "label": "Get a signed copy of the lease and every addendum",
+          "detail": "Save a PDF to cloud storage."
+        },
+        {
+          "id": "sg-receipt",
+          "label": "Get a written receipt for the deposit and first month's rent",
+          "detail": "Note the payment method and date."
+        },
+        {
+          "id": "sg-utilities",
+          "label": "Confirm the utility split: electric, gas, water, trash, internet",
+          "detail": "Write down which accounts must be in your name."
+        },
+        {
+          "id": "sg-pet-parking",
+          "label": "Check pet and parking addenda for fees and rules",
+          "detail": "Confirm assigned parking space numbers."
+        },
+        {
+          "id": "sg-contacts",
+          "label": "Save the maintenance request process and emergency contact",
+          "detail": "Know how to submit repair requests in writing."
+        }
+      ]
+    },
+    {
+      "id": "move-in",
+      "title": "Move-in day",
+      "items": [
+        {
+          "id": "mi-photos",
+          "label": "Photograph and video every room, wall, floor, and appliance",
+          "detail": "Include timestamps and close-ups of existing damage."
+        },
+        {
+          "id": "mi-checklist",
+          "label": "Complete the move-in condition checklist and keep a copy",
+          "detail": "Note stains, scratches, chips, and missing items."
+        },
+        {
+          "id": "mi-meters",
+          "label": "Record utility meter readings",
+          "detail": "Photograph each meter on move-in day."
+        },
+        {
+          "id": "mi-keys",
+          "label": "Count keys, fobs, and garage remotes received",
+          "detail": "Test that every key and fob works."
+        },
+        {
+          "id": "mi-smoke",
+          "label": "Test smoke and carbon monoxide detectors",
+          "detail": "Report any that fail in writing."
+        },
+        {
+          "id": "mi-send",
+          "label": "Email the condition checklist and photos to the landlord",
+          "detail": "Keep the sent email as proof of condition."
+        }
+      ]
+    },
+    {
+      "id": "before-move-out",
+      "title": "Before move-out",
+      "items": [
+        {
+          "id": "mo-notice",
+          "label": "Send move-out notice in the form the lease requires, before the deadline",
+          "detail": "Keep proof of delivery."
+        },
+        {
+          "id": "mo-photos",
+          "label": "Compare move-out photos with your move-in photos",
+          "detail": "Fix small issues you caused before the inspection."
+        },
+        {
+          "id": "mo-forwarding",
+          "label": "Give a forwarding address in writing for the deposit",
+          "detail": "Include it in your move-out notice."
+        },
+        {
+          "id": "mo-inspection",
+          "label": "Ask for a walk-through inspection with the landlord",
+          "detail": "Request a written list of any claimed damage."
+        }
+      ]
+    }
+  ],
+  "defaultFees": [
+    {
+      "id": "trash",
+      "label": "Trash / valet trash",
+      "amount": 35
+    },
+    {
+      "id": "amenity",
+      "label": "Amenity fee",
+      "amount": 50
+    },
+    {
+      "id": "pest",
+      "label": "Pest control fee",
+      "amount": 8
+    },
+    {
+      "id": "parking",
+      "label": "Parking",
+      "amount": 125
+    },
+    {
+      "id": "pet",
+      "label": "Pet rent",
+      "amount": 0
+    },
+    {
+      "id": "utility-admin",
+      "label": "Utility billing fee",
+      "amount": 8
+    },
+    {
+      "id": "waiver",
+      "label": "Damage waiver program",
+      "amount": 25
+    }
+  ]
+}
