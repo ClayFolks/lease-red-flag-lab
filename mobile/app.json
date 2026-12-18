@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Lease Red-Flag Lab",
+    "slug": "lease-red-flag-lab",
+    "version": "1.0.0",
+    "description": "Interactive apartment-lease clause checker that flags hidden fees, auto-renewal traps, repair-shifting, and security-deposit pitfalls in plain English. Made by Farbod Yekta.",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f172a"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clayfolks.leaseredflaglab"
+    },
+    "android": {
+      "package": "com.clayfolks.leaseredflaglab",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0f172a"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
+  }
+}
