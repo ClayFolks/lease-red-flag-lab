@@ -729,3 +729,45 @@ async function init() {
 }
 
 init();
+
+// ---------- v2 Severity Chart, Printable Report & Theme ----------
+(function wireLrfV2() {
+  try {
+    const t = localStorage.getItem("lrf.theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch {}
+  const themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) themeBtn.addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("lrf.theme", next); } catch {}
+  });
+  const updateSevBar = () => {
+    const box = document.getElementById("severity-chart");
+    if (!box || !state.lastResult) return;
+    const bd = severityBreakdown(state.lastResult.flags);
+    if (!bd.total) { box.innerHTML = ""; return; }
+    box.innerHTML = '<div class="sev-bar-track">' + bd.items.filter(i => i.count > 0).map(i =>
+      '<div class="sev-bar-seg" style="width:' + i.pct + '%;background:' + i.color + '" title="' + i.severity + ': ' + i.count + ' (' + i.pct + '%)"></div>'
+    ).join("") + '</div>';
+  };
+  const scanBtn = document.getElementById("scan-btn");
+  if (scanBtn) scanBtn.addEventListener("click", () => setTimeout(updateSevBar, 80));
+  const sampleRow = document.getElementById("sample-row");
+  if (sampleRow) sampleRow.addEventListener("click", () => setTimeout(updateSevBar, 120));
+  const printBtn = document.getElementById("print-report-btn");
+  if (printBtn) printBtn.addEventListener("click", () => window.print());
+  const dlBtn = document.getElementById("download-report-btn");
+  if (dlBtn) dlBtn.addEventListener("click", () => {
+    if (!state.lastResult) return;
+    const lbl = (document.getElementById("scan-label")?.value || "").trim();
+    const txt = formatPrintableReport(state.lastResult, lbl);
+    const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "lease-red-flag-report.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+})();

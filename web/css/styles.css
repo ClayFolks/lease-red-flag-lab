@@ -275,3 +275,23 @@ mark.sev-watch { background: #bfdbfe; box-shadow: inset 0 -2px 0 var(--watch); }
   .cat-bar-row { grid-template-columns: 120px 1fr 20px; }
 }
 .saved-score.sev-clean { background: var(--green-soft); color: #065f46; }
+
+/* ---------- v2 Visual & Functional Upgrades ---------- */
+:root[data-theme="dark"] {
+  --bg: #0b1120; --surface: #111827; --surface-alt: #1a2335; --ink: #f1f5f9;
+  --muted: #94a3b8; --border: #243047; --border-strong: #334155;
+  color-scheme: dark;
+}
+.topbar { position: sticky; top: 0; z-index: 30; }
+.btn-ghost-top {
+  border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #f8fafc;
+  padding: 5px 10px; border-radius: 999px; font-size: .85rem; cursor: pointer;
+}
+.severity-chart { margin: 12px 0; }
+.sev-bar-track { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--border); gap: 2px; }
+.sev-bar-seg { height: 100%; transition: width .3s ease; }
+@media print {
+  .topbar, .disclaimer-bar, .scan-input-card, .nav-tabs, button { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+}

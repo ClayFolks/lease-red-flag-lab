@@ -22,7 +22,7 @@
           <p class="brand-sub">Spot hidden fees, auto-renewal traps, and deposit pitfalls before you sign</p>
         </div>
       </div>
-      <span id="engine-badge" class="engine-badge" title="Where the scan runs">Loading…</span>
+      <div style="display:flex;align-items:center;gap:8px"><button id="theme-toggle" class="btn-ghost-top" type="button" title="Toggle light / dark theme" aria-label="Toggle theme">◐</button><span id="engine-badge" class="engine-badge" title="Where the scan runs">Loading…</span></div>
     </div>
     <nav class="container nav-tabs" aria-label="Main sections">
       <button class="nav-tab active" data-tab="scanner" type="button">Scan Lease</button>
@@ -77,6 +77,7 @@
             <div class="sev-count sev-medium"><strong id="count-medium" class="num">0</strong><span>Medium</span></div>
             <div class="sev-count sev-watch"><strong id="count-watch" class="num">0</strong><span>Watch</span></div>
           </div>
+          <div id="severity-chart" class="severity-chart" aria-label="Severity distribution chart"></div>
           <div id="category-bars" class="category-bars" aria-label="Flags by category"></div>
         </div>
       </div>
@@ -108,7 +109,7 @@
             <h2>Polite counter-email</h2>
             <p class="muted">Combines the counter-wording for every flag above. Edit it before sending.</p>
           </div>
-          <button id="copy-email-btn" class="btn-outline btn-sm" type="button">Copy email</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="copy-email-btn" class="btn-outline btn-sm" type="button">Copy email</button><button id="download-report-btn" class="btn-outline btn-sm" type="button">Download Report</button><button id="print-report-btn" class="btn-primary btn-sm" type="button">Print / Save PDF</button></div>
         </div>
         <label class="sr-only" for="counter-email">Counter email draft</label>
         <textarea id="counter-email" rows="12"></textarea>

@@ -5,6 +5,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   scanLease,
+  severityBreakdown,
+  formatPrintableReport,
   computeRiskScore,
   riskLevel,
   filterClauses,
@@ -140,4 +142,15 @@ test("counter-email includes each flag's counter-wording", () => {
   assert.ok(email.includes("9 Birch Court"));
   for (const f of r.flags) assert.ok(email.includes(f.counterWording));
   assert.ok(buildCounterEmail([]).startsWith("Hello,"));
+});
+
+test("severityBreakdown and formatPrintableReport summarize detected flags", () => {
+  const sample = "Tenant agrees to automatic renewal with 90 days notice and a non-refundable security deposit fee.";
+  const res = scanLease(sample, clauses);
+  const bd = severityBreakdown(res.flags);
+  assert.equal(bd.total, res.flags.length);
+  assert.equal(bd.items.length, 3);
+  const report = formatPrintableReport(res, "Apt 4B");
+  assert.ok(report.includes("Apt 4B"));
+  assert.ok(report.includes("Risk Score:"));
 });

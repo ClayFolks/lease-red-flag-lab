@@ -237,3 +237,37 @@ export function formatMoney(n) {
   const v = Number(n) || 0;
   return "$" + v.toLocaleString("en-US", { minimumFractionDigits: v % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
 }
+
+export function severityBreakdown(flags) {
+  const counts = { High: 0, Medium: 0, Watch: 0 };
+  for (const f of flags || []) {
+    if (counts[f.severity] !== undefined) counts[f.severity]++;
+  }
+  const total = counts.High + counts.Medium + counts.Watch;
+  return {
+    total,
+    items: [
+      { severity: "High", count: counts.High, pct: total ? Math.round((counts.High / total) * 100) : 0, color: "#dc2626" },
+      { severity: "Medium", count: counts.Medium, pct: total ? Math.round((counts.Medium / total) * 100) : 0, color: "#d97706" },
+      { severity: "Watch", count: counts.Watch, pct: total ? Math.round((counts.Watch / total) * 100) : 0, color: "#2563eb" },
+    ],
+  };
+}
+
+export function formatPrintableReport(result, label) {
+  const title = label ? "Lease Red-Flag Report — " + label : "Lease Red-Flag Report";
+  const lines = [
+    title,
+    "Risk Score: " + result.score + "/100 (" + result.level.label + ")",
+    "Flags Detected: " + result.flags.length,
+    "",
+  ];
+  for (const f of result.flags || []) {
+    lines.push("[" + f.severity.toUpperCase() + "] " + f.title + " (" + f.category + ")");
+    lines.push("  Why it matters: " + (f.why || f.summary || ""));
+    if (f.counter) lines.push("  Suggested counter-wording: " + f.counter);
+    lines.push("");
+  }
+  lines.push("Note: " + DISCLAIMER);
+  return lines.join("\n");
+}
