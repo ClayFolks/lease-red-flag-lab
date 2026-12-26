@@ -1,11 +1,12 @@
 /* Lease Red-Flag Lab service worker: app shell cache-first, JSON data network-first. */
-const VERSION = "lease-red-flag-lab-v2";
+const VERSION = "lease-red-flag-lab-v3-auditor";
 const SHELL = [
   "./",
   "index.html",
   "css/styles.css",
   "js/scanner.js",
   "js/app.js",
+  "js/audit.js",
   "js/pro-gate.js",
   "data/clauses.json",
   "data/samples.json",

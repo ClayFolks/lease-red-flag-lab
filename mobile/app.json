@@ -3,7 +3,7 @@
     "name": "Lease Red-Flag Lab",
     "slug": "lease-red-flag-lab",
     "version": "1.0.0",
-    "description": "Interactive apartment-lease clause checker that flags hidden fees, auto-renewal traps, repair-shifting, and security-deposit pitfalls in plain English. Made by Farbod Yekta.",
+    "description": "Residential lease clause auditor and tenant protection workbench: red-flag detection, severity scoring, negotiation counter-language, clause comparison and lease review memos. Made by Farbod Yekta.",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
